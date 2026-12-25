@@ -23,6 +23,10 @@ div[data-baseweb="select"]>div{background:#fff!important;color:#000!important;fo
 .approved{background:#dcfce7;color:#166534;border:3px solid #22c55e}
 .rejected{background:#fee2e2;color:#991b1b;border:3px solid #ef4444}
 .metric{background:#fff;border:2px solid #bfdbfe;border-radius:16px;padding:1rem;text-align:center;color:#073b7a;font-weight:700}
+.section{background:#073b7a;color:#fff;border-radius:14px;padding:.8rem 1rem;font-size:1.5rem;font-weight:800;margin:1.4rem 0 1rem}
+.info-table{width:100%;border-collapse:collapse;background:#fff;border:2px solid #bfdbfe;border-radius:14px;overflow:hidden}
+.info-table th{background:#dbeafe;color:#073b7a;text-align:left;padding:.7rem;border:1px solid #bfdbfe}
+.info-table td{color:#000;font-weight:700;padding:.7rem;border:1px solid #bfdbfe}
 </style>
 """, unsafe_allow_html=True)
 
@@ -57,7 +61,7 @@ c1.markdown(f'<div class="metric">Test Accuracy<br><span style="font-size:1.7rem
 c2.markdown(f'<div class="metric">Cross-Validation Accuracy<br><span style="font-size:1.7rem">{cv_accuracy:.2f}%</span></div>', unsafe_allow_html=True)
 c3.markdown(f'<div class="metric">Training Records<br><span style="font-size:1.7rem">{rows}</span></div>', unsafe_allow_html=True)
 
-st.subheader("Applicant Information")
+st.markdown('<div class="section">👤 Applicant Information</div>', unsafe_allow_html=True)
 left, right = st.columns(2)
 with left:
     gender = st.selectbox("Gender", ["Male", "Female"])
@@ -73,14 +77,29 @@ with right:
     loan_term = st.number_input("Loan Amount Term (months)", min_value=0, value=360, step=12)
     credit_history = st.selectbox("Credit History", [1.0, 0.0], format_func=lambda x: "Good (1.0)" if x == 1.0 else "Bad (0.0)")
 
+user_data = pd.DataFrame([{
+    "Gender": gender, "Married": married, "Dependents": dependents,
+    "Education": education, "Self_Employed": self_employed,
+    "ApplicantIncome": applicant_income, "CoapplicantIncome": coapplicant_income,
+    "LoanAmount": loan_amount, "Loan_Amount_Term": loan_term,
+    "Credit_History": credit_history, "Property_Area": property_area,
+}])
+
+st.markdown('<div class="section">📋 Your Entered Information</div>', unsafe_allow_html=True)
+entered = [
+    ("Gender", gender), ("Married", married), ("Dependents", dependents),
+    ("Education", education), ("Self Employed", self_employed),
+    ("Property Area", property_area), ("Applicant Income", applicant_income),
+    ("Coapplicant Income", coapplicant_income),
+    ("Loan Amount (in thousands)", loan_amount),
+    ("Loan Amount Term (months)", loan_term),
+    ("Credit History", "Good (1.0)" if credit_history == 1.0 else "Bad (0.0)"),
+]
+rows_html = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in entered)
+st.markdown(f'<table class="info-table">{rows_html}</table>', unsafe_allow_html=True)
+st.write("")
+
 if st.button("Check Loan Approval", type="primary", use_container_width=True):
-    user_data = pd.DataFrame([{
-        "Gender": gender, "Married": married, "Dependents": dependents,
-        "Education": education, "Self_Employed": self_employed,
-        "ApplicantIncome": applicant_income, "CoapplicantIncome": coapplicant_income,
-        "LoanAmount": loan_amount, "Loan_Amount_Term": loan_term,
-        "Credit_History": credit_history, "Property_Area": property_area,
-    }])
     prediction = int(model.predict(user_data)[0])
     probability = float(model.predict_proba(user_data)[0][prediction] * 100)
     if prediction == 1:
@@ -88,7 +107,5 @@ if st.button("Check Loan Approval", type="primary", use_container_width=True):
     else:
         st.markdown('<div class="result rejected">❌ Loan Not Approved</div>', unsafe_allow_html=True)
     st.markdown(f"<h3 style='text-align:center;color:#073b7a'>Prediction Confidence: {probability:.2f}%</h3>", unsafe_allow_html=True)
-    st.subheader("Your Entered Information")
-    st.dataframe(user_data, use_container_width=True, hide_index=True)
 
-st.caption("Model: Random Forest Classifier | Dataset: Loan Prediction Dataset | Ye prediction sirf educational/demo purpose ke liye hai.")
+st.markdown('<p style="color:#315b86;font-weight:600;text-align:center">Model: Random Forest Classifier | Dataset: Loan Prediction Dataset | Ye prediction sirf educational/demo purpose ke liye hai.</p>', unsafe_allow_html=True)
