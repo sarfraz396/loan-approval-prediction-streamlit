@@ -39,7 +39,7 @@ def train_model():
     ])
     model = Pipeline([
         ("preprocess", preprocess),
-        ("classifier", RandomForestClassifier(n_estimators=100, max_depth=5, random_state=18)),
+        ("classifier", RandomForestClassifier(n_estimators=200, max_depth=3, max_features="sqrt", min_samples_leaf=1, random_state=42)),
     ])
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
     model.fit(X_train, y_train)
