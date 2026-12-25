@@ -62,6 +62,8 @@ c2.markdown(f'<div class="metric">Cross-Validation Accuracy<br><span style="font
 c3.markdown(f'<div class="metric">Training Records<br><span style="font-size:1.7rem">{rows}</span></div>', unsafe_allow_html=True)
 
 st.markdown('<div class="section">👤 Applicant Information</div>', unsafe_allow_html=True)
+user_name = st.text_input("Your Name", value="", placeholder="Apna naam likhein")
+st.markdown('<div style="background:#fef3c7;color:#92400e;border:2px solid #f59e0b;border-radius:14px;padding:1rem;font-weight:800;text-align:center;margin:1rem 0">📌 Note: Loan approval mostly depends on Credit History. Good credit history se approval ke chances zyada hote hain.</div>', unsafe_allow_html=True)
 left, right = st.columns(2)
 with left:
     gender = st.selectbox("Gender", ["Male", "Female"])
@@ -87,7 +89,7 @@ user_data = pd.DataFrame([{
 
 st.markdown('<div class="section">📋 Your Entered Information</div>', unsafe_allow_html=True)
 entered = [
-    ("Gender", gender), ("Married", married), ("Dependents", dependents),
+    ("Name", user_name if user_name else "Not entered"), ("Gender", gender), ("Married", married), ("Dependents", dependents),
     ("Education", education), ("Self Employed", self_employed),
     ("Property Area", property_area), ("Applicant Income", applicant_income),
     ("Coapplicant Income", coapplicant_income),
@@ -103,9 +105,9 @@ if st.button("Check Loan Approval", type="primary", use_container_width=True):
     prediction = int(model.predict(user_data)[0])
     probability = float(model.predict_proba(user_data)[0][prediction] * 100)
     if prediction == 1:
-        st.markdown('<div class="result approved">✅ Loan Approved</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="result approved">✅ {user_name + ", " if user_name else ""}Loan Approved</div>', unsafe_allow_html=True)
     else:
-        st.markdown('<div class="result rejected">❌ Loan Not Approved</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="result rejected">❌ {user_name + ", " if user_name else ""}Loan Not Approved</div>', unsafe_allow_html=True)
     st.markdown(f"<h3 style='text-align:center;color:#ffffff'>Prediction Confidence: {probability:.2f}%</h3>", unsafe_allow_html=True)
 
 st.markdown('<p style="color:#dbeafe;font-weight:600;text-align:center">Model: Random Forest Classifier | Dataset: Loan Prediction Dataset | Ye prediction sirf educational/demo purpose ke liye hai.</p>', unsafe_allow_html=True)
