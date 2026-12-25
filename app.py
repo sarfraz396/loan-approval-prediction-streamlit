@@ -13,17 +13,17 @@ DATA_URL = "https://raw.githubusercontent.com/dsrscientist/DSData/master/loan_pr
 st.set_page_config(page_title="Loan Approval Prediction", page_icon="🏦", layout="wide")
 st.markdown("""
 <style>
-.stApp{background:linear-gradient(135deg,#eef6ff 0%,#ffffff 55%,#e8f2ff 100%)}
-h1{color:#073b7a!important;text-align:center;font-size:3rem!important}
-.subtitle{text-align:center;color:#315b86;font-size:1.15rem;margin-bottom:1.5rem}
-label p{color:#073b7a!important;font-weight:700!important;font-size:1.05rem!important}
+.stApp{background:linear-gradient(135deg,#071a33 0%,#0b3b6e 45%,#0e7490 100%)}
+h1{color:#ffffff!important;text-align:center;font-size:3rem!important}
+.subtitle{text-align:center;color:#dbeafe;font-size:1.15rem;margin-bottom:1.5rem}
+label p{color:#ffffff!important;font-weight:700!important;font-size:1.05rem!important}
 input{color:#000!important;font-weight:700!important;background:#fff!important}
 div[data-baseweb="select"]>div{background:#fff!important;color:#000!important;font-weight:700!important}
 .result{padding:1.4rem;border-radius:18px;text-align:center;font-size:2rem;font-weight:800;margin:1rem 0}
 .approved{background:#dcfce7;color:#166534;border:3px solid #22c55e}
 .rejected{background:#fee2e2;color:#991b1b;border:3px solid #ef4444}
-.metric{background:#fff;border:2px solid #bfdbfe;border-radius:16px;padding:1rem;text-align:center;color:#073b7a;font-weight:700}
-.section{background:#073b7a;color:#fff;border-radius:14px;padding:.8rem 1rem;font-size:1.5rem;font-weight:800;margin:1.4rem 0 1rem}
+.metric{background:#ffffff;border:2px solid #22d3ee;border-radius:16px;padding:1rem;text-align:center;color:#073b7a;font-weight:700}
+.section{background:linear-gradient(90deg,#0891b2,#2563eb);color:#fff;border-radius:14px;padding:.8rem 1rem;font-size:1.5rem;font-weight:800;margin:1.4rem 0 1rem}
 .info-table{width:100%;border-collapse:collapse;background:#fff;border:2px solid #bfdbfe;border-radius:14px;overflow:hidden}
 .info-table th{background:#dbeafe;color:#073b7a;text-align:left;padding:.7rem;border:1px solid #bfdbfe}
 .info-table td{color:#000;font-weight:700;padding:.7rem;border:1px solid #bfdbfe}
@@ -106,6 +106,6 @@ if st.button("Check Loan Approval", type="primary", use_container_width=True):
         st.markdown('<div class="result approved">✅ Loan Approved</div>', unsafe_allow_html=True)
     else:
         st.markdown('<div class="result rejected">❌ Loan Not Approved</div>', unsafe_allow_html=True)
-    st.markdown(f"<h3 style='text-align:center;color:#073b7a'>Prediction Confidence: {probability:.2f}%</h3>", unsafe_allow_html=True)
+    st.markdown(f"<h3 style='text-align:center;color:#ffffff'>Prediction Confidence: {probability:.2f}%</h3>", unsafe_allow_html=True)
 
-st.markdown('<p style="color:#315b86;font-weight:600;text-align:center">Model: Random Forest Classifier | Dataset: Loan Prediction Dataset | Ye prediction sirf educational/demo purpose ke liye hai.</p>', unsafe_allow_html=True)
+st.markdown('<p style="color:#dbeafe;font-weight:600;text-align:center">Model: Random Forest Classifier | Dataset: Loan Prediction Dataset | Ye prediction sirf educational/demo purpose ke liye hai.</p>', unsafe_allow_html=True)
